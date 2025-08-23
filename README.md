@@ -49,11 +49,20 @@ hooks:
 ```
 Follow the existing format of the docker_manager.git line; if it does not contain sudo -E -u discourse then insert - git clone https://github.com/spect-ai/gitcoin-passport-discourse-plugin.git.
 
+> **Tip:** When editing `app.yml`, always use spaces instead of tabs, and preserve YAML indentation. Misaligned indentation might break the container rebuild.
+> Consider using [`yamllint`](https://yamllint.readthedocs.io/) to validate your file before rebuilding.
+
 Rebuild the container:
 ```
 cd /var/discourse
 ./launcher rebuild app
 ```
+
+> **After rebuild**, navigate to **Admin → Plugins** in your Discourse admin panel, and **enable the "discourse‑gitcoin‑passport" plugin** by toggling it on.
+
+Need more help? Refer to the Discourse Meta installation guide:
+https://meta.discourse.org/t/install-plugins-on-a-self-hosted-site/19157
+
 ## Enabling the plugin
 
 To enable the plugin, you'd need to have admin access on your Discourse forum. Here are the steps to enable it.
